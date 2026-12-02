@@ -1,3 +1,20 @@
+---
+license: cc-by-4.0
+language:
+  - en
+  - hi
+task_categories:
+  - text-classification
+tags:
+  - scam-detection
+  - fraud
+  - india
+  - code-mixed
+  - sms
+size_categories:
+  - 1K<n<10K
+---
+
 # Dataset Card: IndiaScam-9 + IndiaScam-Bench-2026
 
 Original data for **code-mixed Indian scam / fraud message classification** (2024–2026

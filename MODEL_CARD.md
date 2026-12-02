@@ -1,3 +1,19 @@
+---
+license: other
+base_model: togethercomputer/Qwen3.5-4B
+library_name: peft
+pipeline_tag: text-classification
+language:
+  - en
+  - hi
+tags:
+  - scam-detection
+  - fraud
+  - india
+  - code-mixed
+  - lora
+---
+
 # Model Card: India-Context 9-Class Scam Classifier (Qwen3.5-4B LoRA)
 
 **Model:** `adaption_qwen3_5_4b_train_45e77799` — a LoRA adapter fine-tuned with
