@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="298" font-family="Helvetica,Arial,sans-serif" font-size="13">
+<rect width="660" height="298" fill="white"/>
+<text x="16" y="28" font-size="16" font-weight="600">Training set: 1829 rows across 9 classes</text>
+<text x="222" y="64" text-anchor="end">sextortion_account_hijack</text>
+<rect x="230" y="51" width="360" height="17" fill="#7c3aed" rx="3"/>
+<text x="596" y="64" fill="#333">217</text>
+<text x="222" y="90" text-anchor="end">bank_kyc_upi_otp</text>
+<rect x="230" y="77" width="355" height="17" fill="#7c3aed" rx="3"/>
+<text x="591" y="90" fill="#333">214</text>
+<text x="222" y="116" text-anchor="end">job_task_scam</text>
+<rect x="230" y="103" width="350" height="17" fill="#7c3aed" rx="3"/>
+<text x="586" y="116" fill="#333">211</text>
+<text x="222" y="142" text-anchor="end">apk_utility_govt_lure</text>
+<rect x="230" y="129" width="350" height="17" fill="#7c3aed" rx="3"/>
+<text x="586" y="142" fill="#333">211</text>
+<text x="222" y="168" text-anchor="end">investment_trading</text>
+<rect x="230" y="155" width="345" height="17" fill="#7c3aed" rx="3"/>
+<text x="581" y="168" fill="#333">208</text>
+<text x="222" y="194" text-anchor="end">digital_arrest_impersonation</text>
+<rect x="230" y="181" width="345" height="17" fill="#7c3aed" rx="3"/>
+<text x="581" y="194" fill="#333">208</text>
+<text x="222" y="220" text-anchor="end">loan_lottery_advance_fee</text>
+<rect x="230" y="207" width="331" height="17" fill="#7c3aed" rx="3"/>
+<text x="567" y="220" fill="#333">200</text>
+<text x="222" y="246" text-anchor="end">legit_safe</text>
+<rect x="230" y="233" width="298" height="17" fill="#7c3aed" rx="3"/>
+<text x="534" y="246" fill="#333">180</text>
+<text x="222" y="272" text-anchor="end">legit_promo</text>
+<rect x="230" y="259" width="298" height="17" fill="#7c3aed" rx="3"/>
+<text x="534" y="272" fill="#333">180</text>
+</svg>

@@ -1,0 +1,10 @@
+.venv/
+.idea/
+__pycache__/
+*.pyc
+# large artifacts live on Hugging Face / Kaggle, not in git
+best-checkpoint.tgz
+ckpt/
+# intermediate build outputs
+data/testset_candidates.jsonl
+data/train.smoke.jsonl

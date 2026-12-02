@@ -27,6 +27,19 @@ suspicious_link_or_apk, upfront_fee_or_upi_trap, unverified_callback_or_secrecy.
   hard-negative legitimate messages and adversarial (homoglyph / zero-width) augmentation.
   See the dataset card.
 
+## Benchmark: why this task needs a specialized model
+On the held-out `IndiaScam-Bench-2026` (467 rows), a hosted **27B** general model zero-shot
+scores only **0.661** 9-class macro-F1 and a **28.6%** fraud false-positive rate (38 of 133
+legitimate messages wrongly flagged). A production filter needs ≤1% FPR, so a large general
+model is unusable off the shelf, which is the motivation for this adapted model.
+
+![Baseline macro-F1 by register](assets/baseline_f1.svg)
+
+| Metric | 27B zero-shot | Usable-filter target |
+|---|---|---|
+| 9-class macro-F1 | 0.661 | ≥ 0.85 |
+| Fraud false-positive rate | 28.6% | ≤ 1% |
+
 ## Intended use
 Defensive: flagging and triaging scam messages to protect Indian users. Not for generating
 scams, and not a substitute for human review on high-stakes actions.

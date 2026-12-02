@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="142" font-family="Helvetica,Arial,sans-serif" font-size="13">
+<rect width="660" height="142" fill="white"/>
+<text x="16" y="28" font-size="16" font-weight="600">Baseline macro-F1 by register (27B zero-shot)</text>
+<text x="222" y="64" text-anchor="end">romanized Hinglish</text>
+<rect x="230" y="51" width="360" height="17" fill="#ef4444" rx="3"/>
+<text x="596" y="64" fill="#333">0.672</text>
+<text x="222" y="90" text-anchor="end">English-India</text>
+<rect x="230" y="77" width="346" height="17" fill="#ef4444" rx="3"/>
+<text x="582" y="90" fill="#333">0.647</text>
+<text x="222" y="116" text-anchor="end">Devanagari Hindi</text>
+<rect x="230" y="103" width="336" height="17" fill="#ef4444" rx="3"/>
+<text x="572" y="116" fill="#333">0.628</text>
+</svg>

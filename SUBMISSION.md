@@ -42,9 +42,9 @@ for this task.
 
 ## Links
 - Hugging Face (model / adapter): https://huggingface.co/ArnabSaha1996/indiascam-9-qwen3.5-4b-lora
-- Kaggle (model + eval notebook): <add>
+- Kaggle (model + eval notebook): https://www.kaggle.com/datasets/arnabsaha1996/indiascam-9-bench-2026
 - Dataset + IndiaScam-Bench-2026: https://huggingface.co/datasets/ArnabSaha1996/indiascam-9
-- Code (pipeline, data gen, eval): <add GitHub repo>
+- Code (pipeline, data gen, eval): https://github.com/Arnab1996/india-scam-classifier
 
 ## Reproduce
 `generate_floodgate.py` (data) → `build_testset.py` + hand-authored rows → `finalize_testset.py`

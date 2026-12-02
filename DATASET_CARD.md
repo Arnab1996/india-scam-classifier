@@ -9,6 +9,20 @@ vectors). Two parts: a synthetic training set and a human-audited held-out bench
 `apk_utility_govt_lure`, `loan_lottery_advance_fee`, `sextortion_account_hijack`.
 Each row (train) also carries manipulation-tactic tags and a one-line reason.
 
+## At a glance
+
+![Train set class distribution](assets/train_classes.svg)
+![Benchmark register distribution](assets/benchmark_registers.svg)
+
+| Split | Rows | Fraud | Legit | Classes | Provenance |
+|---|---|---|---|---|---|
+| `train.jsonl` | 1,829 | 1,469 | 360 | 9 | synthetic (Floodgate), defanged |
+| `testset.jsonl` (IndiaScam-Bench-2026) | 467 | 334 | 133 | 9 | public Indian SMS relabeled + hand-authored |
+
+Per-class counts — train: legit_safe 180, legit_promo 180, bank_kyc_upi_otp 214,
+investment_trading 208, digital_arrest_impersonation 208, job_task_scam 211,
+apk_utility_govt_lure 211, loan_lottery_advance_fee 200, sextortion_account_hijack 217.
+
 ## Train split — `train.jsonl` (1,829 rows)
 - **Generated** with Claude via Apple Floodgate, one batch per (class × register × channel).
 - **Registers:** English-India, Devanagari Hindi, romanized Hinglish, romanized regional

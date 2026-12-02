@@ -1,69 +1,131 @@
-# India-Context Scam Classifier — Adaptive Intelligence Challenge
+# IndiaScam-9 — Code-Mixed Indian Scam/Fraud Classifier
 
-A 9-class, code-mixed (English-India / Hindi / Hinglish / regional) fraud-message
-classifier, fine-tuned on **Adaption** and released open-weight. Entry for the
-Adaption × HackCulture *Adaptive Intelligence Challenge* (build 10–17 Dec 2026).
+A **9-class, code-mixed** (English-India / Hindi / Hinglish / romanized-regional) scam and
+fraud message classifier, fine-tuned end-to-end on **Adaption AutoScientist** and released
+open-weight. Entry for the Adaption × HackCulture *Adaptive Intelligence Challenge*
+(deadline 17 Dec 2026).
 
-**Why this wins the rubric:** beats a weak, documented baseline (GroundLM 2026:
-zero-shot LLMs ~0.33 Hinglish F1, 12–38% false-positive rate), original defanged
-dataset, high real-world impact (India fraud epidemic), uses Adaptive Data +
-Expand + AutoScientist, and ships a clean open release + model card.
+- **Model (LoRA adapter):** https://huggingface.co/ArnabSaha1996/indiascam-9-qwen3.5-4b-lora
+- **Dataset + benchmark:** https://huggingface.co/datasets/ArnabSaha1996/indiascam-9
+- **Kaggle mirror:** https://www.kaggle.com/datasets/arnabsaha1996/indiascam-9-bench-2026
 
-## Architecture (fits Adaption, which trains *generative* LLMs only)
-Adaption does SFT on decoder LLMs — no BERT/MuRIL encoders. So this is a
-**generative classifier**: `prompt` = the message, `completion` = one JSON line
-with the class + tactic tags + a one-line reason (explainability built in).
+## Why this matters
 
-- **Base model:** `meta-llama/Llama-3.2-3B-Instruct` (alt: `google/gemma-3-4b-it`).
-- **Baseline to beat:** the same base model, zero-shot.
-- **Targets:** 9-class macro-F1 ≥ 0.85, Hinglish F1 ≥ 0.85, binary-fraud FPR ≤ 1%.
+India's digital-fraud losses run into tens of thousands of crores a year, and the hardest
+cases are exactly where generic LLMs fail: **Hinglish / regional code-mix** and 2024–2026 scam
+types (digital arrest, UPI/APK lures, fake-job tasks). A real filter has to clear a brutal bar:
+flag scams **without** over-flagging genuine bank/UPI/promo SMS, because a false positive means
+blocking a real OTP or payment alert.
 
-## Pipeline
-1. **Generate data (Floodgate first — free, full control):**
-   `scripts/generate_floodgate.py` → `data/train.jsonl` (prompt/completion rows
-   across 9 classes × 4 registers × 3 channels, hard-negatives + obfuscation,
-   every indicator defanged + validated).
-2. **(Optional, for criterion 4 + weekly prize)** `scripts/invent_demo.py` — a
-   small Adaption `invent` + `translate/localize` run. Always `estimate=True` first.
-3. **Held-out REAL test set:** author ~800–1,000 rows per `data/testset_authoring.md`
-   → `data/testset.jsonl`. Never overlaps training.
-4. **Train:** `scripts/adaption_pipeline.py` — upload JSONL raw → AutoScientist
-   (Llama-3.2-3B) → download best LoRA checkpoint.
-5. **Evaluate:** `scripts/evaluate.py` — base vs tuned: macro-F1, per-register F1,
-   fraud FPR. This is the "measurable improvement over baseline" number.
-6. **Release:** publish the LoRA adapter + model card to Hugging Face and Kaggle,
-   plus the reproducible eval notebook (= `IndiaScam-Bench-2026`).
+**How hard is that for a big model?** On our held-out benchmark, a capable **27B** general model
+(zero-shot) scores only **0.661 macro-F1** and wrongly flags **28.6%** of legitimate messages as
+fraud. That one in four false-positive rate is unusable in production, and it is the whole
+motivation for a small, specialized, adapted model.
 
-## Run order (on your machine — this repo was scaffolded in a sandbox with no net)
-```bash
-pip install -r requirements.txt
-# 1. data (Floodgate)
-# Floodgate auth is automatic: the generator mints a token via
-# ~/.claude/apple/get-apple-token.sh and calls api/anthropic via curl. No API key.
-python3 scripts/generate_floodgate.py --per-combo 12 --out data/train.jsonl
-# 2. train + download
-export ADAPTION_API_KEY="<adaption key>"
-python3 scripts/adaption_pipeline.py --data data/train.jsonl --max-iterations 1   # gauge credits first
-# 3. evaluate
-python3 scripts/evaluate.py --test data/testset.jsonl \
-    --base meta-llama/Llama-3.2-3B-Instruct --tuned <tuned-model-id>
+## Results
+
+Baseline = hosted `qwen3.8-27b`, zero-shot, via the Adaption Responses API, scored on the full
+467-row held-out `IndiaScam-Bench-2026`.
+
+| Metric | 27B zero-shot baseline | Target for a usable filter |
+|---|---|---|
+| 9-class macro-F1 | **0.661** | ≥ 0.85 |
+| Fraud false-positive rate | **28.6%** (38 / 133 legit) | ≤ 1% |
+| F1 — romanized Hinglish | 0.672 | — |
+| F1 — English-India | 0.647 | — |
+| F1 — Devanagari Hindi | 0.628 | — |
+
+```mermaid
+xychart-beta
+    title "Baseline macro-F1 by language register (27B zero-shot)"
+    x-axis ["Hinglish", "English-India", "Devanagari"]
+    y-axis "macro-F1" 0 --> 1
+    bar [0.672, 0.647, 0.628]
 ```
 
-## Credit budget (1,250 total, fixed)
-- Floodgate generation is free to you → the ~18–25k training rows cost **0 Adaption credits**.
-- Spend Adaption credits only on: a small `invent` demo (price with `estimate=True`)
-  + AutoScientist training. Start `--max-iterations 1`, read `best_win_rate`, then raise.
+The baseline independently reproduces the 12–38% FPR failure band reported in the literature
+(GroundLM 2026), confirming the benchmark is a genuinely hard, discriminative test.
 
-## Status
-Scaffolded 2026-11-30. `schema.py`, `generate_floodgate.py` tested (compile + unit).
-`adaption_pipeline.py`, `invent_demo.py`, `evaluate.py` written to the documented SDK
-but **not yet run** (no network/keys in the build sandbox). First real run is yours.
+## The data
 
-## Day-by-day (build window 10–17 Dec)
-- **D1** schema freeze + generate `train.jsonl` (Floodgate) + author ~300 test rows.
-- **D2** finish ~800–1,000 held-out test rows; dedup/defang audit; estimate invent credits.
-- **D3** upload + AutoScientist run (1 iter) to gauge credits; first eval vs baseline.
-- **D4** scale data / 2 iters; hard-negative + obfuscation pass; re-eval, lock FPR.
-- **D5** finalize; export LoRA; write model card + eval notebook.
-- **D6** publish HF + Kaggle; reproducibility check from a clean clone.
-- **D7** HackCulture submission (idea, HF + Kaggle links, repo). Submit before 17 Dec 23:59.
+An original, fully **defanged** (no live URLs/phones/UPI), DPDP-aware corpus in two parts.
+
+**Training set — `data/train.jsonl` (1,829 rows)**, generated with Claude via Apple Floodgate,
+one batch per (class × register × channel), with hard-negative legitimate messages and
+adversarial homoglyph / zero-width augmentation. Balanced ~180–217 per class:
+
+```mermaid
+pie showData
+    title Train set — 1,829 rows across 9 classes
+    "sextortion_account_hijack" : 217
+    "bank_kyc_upi_otp" : 214
+    "job_task_scam" : 211
+    "apk_utility_govt_lure" : 211
+    "investment_trading" : 208
+    "digital_arrest_impersonation" : 208
+    "loan_lottery_advance_fee" : 200
+    "legit_safe" : 180
+    "legit_promo" : 180
+```
+
+**Held-out benchmark — `IndiaScam-Bench-2026` / `data/testset.jsonl` (467 rows)**, separate
+provenance from train (public permissively-licensed Indian SMS relabeled into the 9 classes +
+hand-authored sextortion/investment rows), so evaluation is credible. 334 fraud / 133 legit.
+Register mix:
+
+```mermaid
+pie showData
+    title Benchmark — 467 rows by language register
+    "English-India" : 315
+    "romanized Hinglish" : 112
+    "Devanagari Hindi" : 36
+    "romanized regional" : 4
+```
+
+## The model
+
+A **generative classifier**: Adaption fine-tunes decoder LLMs (no BERT/MuRIL encoders), so
+`prompt` = the message and `completion` = one JSON line carrying the class, a fraud flag, the
+manipulation tactics, and a one-line reason (explainability in a single generation):
+
+```json
+{"label": "bank_kyc_upi_otp", "fraud": true, "tags": ["urgency_or_cutoff_threat", "credential_otp_harvest"], "why": "Threatens account block to harvest OTP/KYC."}
+```
+
+- **Base:** `togethercomputer/Qwen3.5-4B` (Adaption/Together-hosted).
+- **Method:** instruction SFT, LoRA, via AutoScientist (recipe auto-optimized over 3 iterations;
+  training loss ~2.49 → ~0.09).
+- **9 classes:** `legit_safe`, `legit_promo`, `bank_kyc_upi_otp`, `investment_trading`,
+  `digital_arrest_impersonation`, `job_task_scam`, `apk_utility_govt_lure`,
+  `loan_lottery_advance_fee`, `sextortion_account_hijack`.
+
+See `MODEL_CARD.md` and `DATASET_CARD.md` for the full cards, intended use, and honest limits
+(the base is not on public HF, so the adapter is runnable on Adaption but not loadable with a
+plain `from_pretrained`).
+
+## Pipeline (reproduce)
+
+```bash
+pip install -r requirements.txt
+
+# 1. Training data (Floodgate; auth is automatic via ~/.claude/apple/get-apple-token.sh)
+python3 scripts/generate_floodgate.py --out data/train.jsonl       # add --smoke for a cheap dry run
+
+# 2. Benchmark: ingest public sets + hand-authored rows, defang, cap, dedup
+python3 scripts/build_testset.py && python3 scripts/finalize_testset.py   # -> data/testset.jsonl
+
+# 3. Train on Adaption + download the best LoRA checkpoint
+export ADAPTION_API_KEY="<adaption key>"
+python3 scripts/adaption_pipeline.py --data data/train.jsonl --max-iterations 2
+
+# 4. Evaluate on the held-out benchmark
+python3 scripts/evaluate.py --base qwen3.8-27b --base-only      # baseline number above
+```
+
+`scripts/schema.py` holds the 9 labels, 6 tactic tags, defang rules, and the completion format.
+
+## Ethics
+
+Defensive use only (protect users), not scam generation. Every indicator is a fake,
+non-resolvable placeholder (`hxxps://…[.]invalid`, `90000-00001`, `@fakeupi.example`). Public
+sources seeded phrasing and were rewritten/defanged, not republished verbatim.
