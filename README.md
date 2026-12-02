@@ -123,6 +123,9 @@ python3 scripts/evaluate.py --base qwen3.8-27b --base-only      # baseline numbe
 ```
 
 `scripts/schema.py` holds the 9 labels, 6 tactic tags, defang rules, and the completion format.
+`notebooks/indiascam_bench_eval.ipynb` is a self-contained Kaggle notebook that loads the
+benchmark, plots the distributions, and computes the metrics live (offline; an optional cell
+reproduces the hosted-LLM baseline if an Adaption key is provided).
 
 ## Ethics
 
